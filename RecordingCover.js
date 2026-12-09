@@ -4,7 +4,7 @@
 // ==/UserScript==
 (() => { 
 // Single place to change the script version (used in the dialog link and the upload comment).
-const SCRIPT_VERSION = 'v1.1.1';
+const SCRIPT_VERSION = 'v1.1.2';
 
 mw.loader.using(['mediawiki.util']).then(() => {
     $(document).ready(() => {
@@ -720,6 +720,9 @@ function openUploadDialogRecording() {
                 <p style="margin-top:1em;"><b>Source of the file:</b></p>
                 <input id="upload-source" type="text" style="width:100%;">
 
+                <p style="margin-top:1em;"><b>Date of Publication:</b></p>
+                <input id="date" type="text" style="width:100%;">
+
                 <p style="margin-top:1em;"><b>Preset:</b></p>
                 <select id="upload-preset" style="width:100%;">
                     <option value=""></option>
@@ -728,12 +731,10 @@ function openUploadDialogRecording() {
                 <p style="margin-top:1em;"><b>Author / copyright holder (Artist or Label):</b></p>
                 <input id="upload-author" type="text" style="width:100%;">
                 
-                <p style="margin-top:1em;"><b>Date of Publication:</b></p>
-                <input id="date" type="text" style="width:100%;">
-
                 <p style="display:flex; align-items:center; gap:0.5em; flex-wrap:wrap;">
                     <input type="checkbox" id="upload-public-domain">
-                    <label for="upload-public-domain">Public Domain</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <label for="upload-public-domain"><b>Public Domain?</b></label>
+                    <label for="upload-pd-tag" style="margin-left:1.5em;"><b>If yes, PD Tag:</b></label>
                     <select id="upload-pd-tag" disabled>
                         <option value=""></option>
                         <option value="{{PD-US-expired}}">{{PD-US-expired}}</option>
@@ -741,12 +742,11 @@ function openUploadDialogRecording() {
                         <option value="{{PD-simple}}">{{PD-simple}}</option>
                         <option value="{{PD-US-no notice}}">{{PD-US-no notice}}</option>
                     </select>
-                    <label for="upload-pd-tag">PD Tag</label>
+                    <a href="https://en.wikipedia.org/wiki/User:Widgetkid/Record_label_logo_copyrights"
+                        target="_blank" rel="noopener noreferrer" style="margin-left:1em;">PD Logo Info</a>
                 </p>
-                <p><label for="upload-pd-basis">PD Tag Basis</label></p>
+                <p style="margin-top:1em;"><label for="upload-pd-basis"><b>PD Tag Rationale:</b></label></p>
                 <input id="upload-pd-basis" type="text" style="width:100%;" disabled>
-                <p><a href="https://en.wikipedia.org/wiki/Wikipedia:File_copyright_tags/Public_domain"
-                    target="_blank" rel="noopener noreferrer">Public domain tag reference</a></p>
 
                 <p style="margin-top:1em;"><b>Select file:</b></p>
                 <input id="upload-file" type="file">
@@ -852,7 +852,7 @@ function openUploadDialogRecording() {
                         mw.notify('PD Tag required for Public Domain files.', { type: 'error' }); return;
                     }
                     if (isPD && !basis) {
-                        mw.notify('PD Tag Basis required for Public Domain files.', { type: 'error' }); return;
+                        mw.notify('PD Tag Rationale required for Public Domain files.', { type: 'error' }); return;
                     }
                     if (isPD && !source) {
                         mw.notify('Source required for Public Domain files.', { type: 'error' }); return;
