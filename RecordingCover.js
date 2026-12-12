@@ -4,7 +4,7 @@
 // ==/UserScript==
 (() => { 
 // Single place to change the script version (used in the dialog link and the upload comment).
-const SCRIPT_VERSION = 'v1.1.2';
+const SCRIPT_VERSION = 'v1.1.3';
 
 mw.loader.using(['mediawiki.util']).then(() => {
     $(document).ready(() => {
@@ -506,6 +506,12 @@ const presets = [
         basis: "Consists only of simple geometric shapes and lettering below the threshold of originality."
     },
     {
+        label: "Blue Note Records Stylized text logo",
+        author: "Blue Note Records",
+        pdTag: "{{PD-textlogo}}",
+        basis: "Consists solely of stylized text/wordmark elements ineligible for copyright protection."
+    },
+    {
         label: "Bluebird Records flying bird",
         author: "Bluebird Records",
         pdTag: "{{PD-US-no notice}}",
@@ -524,10 +530,22 @@ const presets = [
         basis: "Consists only of simple geometric shapes and lettering below the threshold of originality."
     },
     {
+        label: "Cameo Records Stylized text",
+        author: "Cameo Records",
+        pdTag: "{{PD-US-expired}}",
+        basis: "Published before 1930, so its U.S. copyright term has expired."
+    },
+    {
         label: "Capitol Records Dome",
         author: "Capitol Records",
         pdTag: "{{PD-US-no notice}}",
         basis: "Published in 1953 in the U.S. without a required copyright notice."
+    },
+    {
+        label: "Chess Records Chess pieces logo",
+        author: "Chess Records",
+        pdTag: "{{PD-US-no notice}}",
+        basis: "Published in the U.S. without a required copyright notice."
     },
     {
         label: "Columbia Records Music notes logos",
@@ -542,10 +560,46 @@ const presets = [
         basis: "Uses simple graphic shapes and lines that do not meet the threshold of originality."
     },
     {
+        label: "Coral Records Stylized text logo",
+        author: "Coral Records",
+        pdTag: "{{PD-textlogo}}",
+        basis: "Consists solely of stylized text/wordmark elements ineligible for copyright protection."
+    },
+    {
         label: "Decca Records Stylized text logo",
         author: "Decca Records",
         pdTag: "{{PD-textlogo}}",
         basis: "Consists solely of stylized text/wordmark elements ineligible for copyright protection."
+    },
+    {
+        label: "Dot Records Stylized text logo",
+        author: "Dot Records",
+        pdTag: "{{PD-simple}}",
+        basis: "Consists of simple lettering and a basic dot shape below the threshold of originality."
+    },
+    {
+        label: "Elektra Records Big E logo",
+        author: "Elektra Records",
+        pdTag: "{{PD-simple}}",
+        basis: "Consists of a single stylized letter and basic shapes below the threshold of originality."
+    },
+    {
+        label: "Elektra Records EE logo",
+        author: "Elektra Records",
+        pdTag: "{{PD-simple}}",
+        basis: "Consists of simple geometric letterforms below the threshold of originality."
+    },
+    {
+        label: "Elektra Records Stylized text logo",
+        author: "Elektra Records",
+        pdTag: "{{PD-textlogo}}",
+        basis: "Consists solely of stylized text/wordmark elements ineligible for copyright protection."
+    },
+    {
+        label: "Emerson Records Stylized text with treble clef & disc",
+        author: "Emerson Records",
+        pdTag: "{{PD-US-expired}}",
+        basis: "Published before 1930, so its U.S. copyright term has expired."
     },
     {
         label: "Epic Records Radial starburst",
@@ -560,6 +614,18 @@ const presets = [
         basis: "Consists of basic scripted lettering and simple strokes without copyrightable creative expression."
     },
     {
+        label: "Mercury Records Stylized text logo",
+        author: "Mercury Records",
+        pdTag: "{{PD-textlogo}}",
+        basis: "Consists solely of stylized text/wordmark elements ineligible for copyright protection."
+    },
+    {
+        label: "Motown Records Stylized text logo",
+        author: "Motown Records",
+        pdTag: "{{PD-simple}}",
+        basis: "Comprises a stylized text wordmark and simple shapes that are not eligible for copyright."
+    },
+    {
         label: "RCA Records Stylized text logo",
         author: "RCA Records",
         pdTag: "{{PD-textlogo}}",
@@ -572,10 +638,46 @@ const presets = [
         basis: "Published in 1904, so its U.S. copyright term has expired."
     },
     {
+        label: "Okeh Records Indian head",
+        author: "Okeh Records",
+        pdTag: "{{PD-US-expired}}",
+        basis: "Published before 1930, so its U.S. copyright term has expired."
+    },
+    {
+        label: "Okeh Records Stylized text logo",
+        author: "Okeh Records",
+        pdTag: "{{PD-textlogo}}",
+        basis: "Consists solely of stylized text/wordmark elements ineligible for copyright protection."
+    },
+    {
+        label: "Paramount Records Eagle & globe",
+        author: "Paramount Records",
+        pdTag: "{{PD-US-expired}}",
+        basis: "Published before 1930, so its U.S. copyright term has expired."
+    },
+    {
+        label: "Paramount Records Mountain logo",
+        author: "Paramount Records",
+        pdTag: "{{PD-US-expired}}",
+        basis: "Published before 1930, so its U.S. copyright term has expired."
+    },
+    {
+        label: "Paramount Records Target logo",
+        author: "Paramount Records",
+        pdTag: "{{PD-simple}}",
+        basis: "Formed from basic lines and simple geometric elements below the originality threshold."
+    },
+    {
         label: "RCA Records Stylized text with lightning",
         author: "RCA Records",
         pdTag: "{{PD-simple}}",
         basis: "Combines simple lettering with basic lightning bolt shapes lacking sufficient originality."
+    },
+    {
+        label: "Reprise Records Stylized text logo",
+        author: "Reprise Records",
+        pdTag: "{{PD-textlogo}}",
+        basis: "Comprises a stylized text wordmark that is not eligible for copyright."
     },
     {
         label: "Savoy Records Hand drawn musicians",
@@ -600,6 +702,12 @@ const presets = [
         author: "United Artists Records",
         pdTag: "{{PD-simple}}",
         basis: "Uses simple initials and basic geometric styling without copyrightable originality."
+    },
+    {
+        label: "Vee-Jay Records Oval text logo",
+        author: "Vee-Jay Records",
+        pdTag: "{{PD-simple}}",
+        basis: "Consists of simple lettering within a basic oval shape below the threshold of originality."
     },
     {
         label: "Verve Records Stylized text logo",
@@ -768,6 +876,14 @@ function openUploadDialogRecording() {
                     <label for="cb_needsinfobox-flag">Remove needs-infobox tag from Talk page?</label>
                 </p>
 
+                <p style="margin-top:1em;">
+                    <label for="upload-watch">Watch article after Upload?</label>
+                    <select id="upload-watch">
+                        <option value="Yes">Yes</option>
+                        <option value="No" selected>No</option>
+                    </select>
+                </p>
+
 				<p style="margin-top:1em; text-align: right;">
                     <small><a href="https://en.wikipedia.org/wiki/User:Widgetkid/RecordingCover#Change_log" target="_blank" rel="noopener noreferrer">${SCRIPT_VERSION}</a></small>
                 </p>
@@ -780,7 +896,7 @@ function openUploadDialogRecording() {
         // Build the Preset drop-down from the presets array.
         // .text() is used so quotes and ampersands in labels display correctly.
         presets.forEach((preset, index) => {
-            $('<option>').val(String(index)).text(preset.label).appendTo($dialog.find('#upload-preset'));
+            $('<option>').val(String(index)).text(preset.label + ' ' + preset.pdTag).appendTo($dialog.find('#upload-preset'));
         });
 
         $('body').append($dialog);
@@ -848,6 +964,7 @@ function openUploadDialogRecording() {
                     const addInfobox = field('add-infobox-recording').is(':checked');
                     const removeImageNeeded = field('cb_imageneeded-flag').is(':checked');
                     const removeNeedsInfobox = field('cb_needsinfobox-flag').is(':checked');
+                    const watchAfterUpload = field('upload-watch').val() === 'Yes';
                     if (isPD && !pdTags.includes(pdTag)) {
                         mw.notify('PD Tag required for Public Domain files.', { type: 'error' }); return;
                     }
@@ -911,6 +1028,17 @@ function openUploadDialogRecording() {
                             let talkRemovals = 0;
                             if (removeImageNeeded || removeNeedsInfobox) {
                                 talkRemovals = (await removeProjectFlags(article, removeImageNeeded, removeNeedsInfobox)).removedCount;
+                            }
+                            // Set the watch status of the current page only after all other
+                            // updates have succeeded (and before the reload below).
+                            try {
+                                const currentPage = mw.config.get('wgPageName').replace(/_/g, ' ');
+                                const watchParams = { action: 'watch', titles: currentPage, formatversion: 2 };
+                                if (!watchAfterUpload) watchParams.unwatch = 1;
+                                await api.postWithToken('watch', watchParams);
+                            } catch (err) {
+                                console.error(err);
+                                mw.notify('Could not update the watch status of this page.', { type: 'warn' });
                             }
                             // Reload only after every step has finished. Wait longer when the
                             // removed-content notification needs time to be read.
