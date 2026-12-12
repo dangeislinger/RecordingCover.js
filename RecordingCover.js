@@ -4,7 +4,7 @@
 // ==/UserScript==
 (() => { 
 // Single place to change the script version (used in the dialog link and the upload comment).
-const SCRIPT_VERSION = 'v1.1.2';
+const SCRIPT_VERSION = 'v1.1.3';
 
 mw.loader.using(['mediawiki.util']).then(() => {
     $(document).ready(() => {
@@ -768,6 +768,14 @@ function openUploadDialogRecording() {
                     <label for="cb_needsinfobox-flag">Remove needs-infobox tag from Talk page?</label>
                 </p>
 
+                <p style="margin-top:1em;">
+                    <label for="upload-watch">Watch article after Upload?</label>
+                    <select id="upload-watch">
+                        <option value="Yes">Yes</option>
+                        <option value="No" selected>No</option>
+                    </select>
+                </p>
+
 				<p style="margin-top:1em; text-align: right;">
                     <small><a href="https://en.wikipedia.org/wiki/User:Widgetkid/RecordingCover#Change_log" target="_blank" rel="noopener noreferrer">${SCRIPT_VERSION}</a></small>
                 </p>
@@ -780,7 +788,7 @@ function openUploadDialogRecording() {
         // Build the Preset drop-down from the presets array.
         // .text() is used so quotes and ampersands in labels display correctly.
         presets.forEach((preset, index) => {
-            $('<option>').val(String(index)).text(preset.label).appendTo($dialog.find('#upload-preset'));
+            $('<option>').val(String(index)).text(preset.label + ' ' + preset.pdTag).appendTo($dialog.find('#upload-preset'));
         });
 
         $('body').append($dialog);
@@ -848,6 +856,7 @@ function openUploadDialogRecording() {
                     const addInfobox = field('add-infobox-recording').is(':checked');
                     const removeImageNeeded = field('cb_imageneeded-flag').is(':checked');
                     const removeNeedsInfobox = field('cb_needsinfobox-flag').is(':checked');
+                    const watchAfterUpload = field('upload-watch').val() === 'Yes';
                     if (isPD && !pdTags.includes(pdTag)) {
                         mw.notify('PD Tag required for Public Domain files.', { type: 'error' }); return;
                     }
@@ -911,6 +920,17 @@ function openUploadDialogRecording() {
                             let talkRemovals = 0;
                             if (removeImageNeeded || removeNeedsInfobox) {
                                 talkRemovals = (await removeProjectFlags(article, removeImageNeeded, removeNeedsInfobox)).removedCount;
+                            }
+                            // Set the watch status of the current page only after all other
+                            // updates have succeeded (and before the reload below).
+                            try {
+                                const currentPage = mw.config.get('wgPageName').replace(/_/g, ' ');
+                                const watchParams = { action: 'watch', titles: currentPage, formatversion: 2 };
+                                if (!watchAfterUpload) watchParams.unwatch = 1;
+                                await api.postWithToken('watch', watchParams);
+                            } catch (err) {
+                                console.error(err);
+                                mw.notify('Could not update the watch status of this page.', { type: 'warn' });
                             }
                             // Reload only after every step has finished. Wait longer when the
                             // removed-content notification needs time to be read.
