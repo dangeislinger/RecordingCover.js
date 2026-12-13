@@ -472,7 +472,7 @@ async function removeProjectFlags(article, removeImageNeeded, removeNeedsInfobox
 // UI: DIALOG + UPLOAD HANDLER
 // ============================================================
 
-const pdTags = ['{{PD-US-expired}}', '{{PD-textlogo}}', '{{PD-simple}}', '{{PD-US-no notice}}'];
+const pdTags = ['{{PD-US-expired}}', '{{PD-textlogo}}', '{{PD-simple}}', '{{PD-US-no notice}}', '{{PD-anon-70-EU}}'];
 
 // ============================================================
 // NEW PRESETS
@@ -634,7 +634,7 @@ const presets = [
     {
         label: "Odeon Records domed theatre building",
         author: "Odeon Records",
-        pdTag: "{{PD-US-expired}}",
+        pdTag: "{{PD-anon-70-EU}}",
         basis: "Published in 1904, so its U.S. copyright term has expired."
     },
     {
@@ -849,6 +849,7 @@ function openUploadDialogRecording() {
                         <option value="{{PD-textlogo}}">{{PD-textlogo}}</option>
                         <option value="{{PD-simple}}">{{PD-simple}}</option>
                         <option value="{{PD-US-no notice}}">{{PD-US-no notice}}</option>
+                        <option value="{{PD-anon-70-EU}}">{{PD-anon-70-EU}}</option>
                     </select>
                     <a href="https://en.wikipedia.org/wiki/User:Widgetkid/Record_label_logo_copyrights"
                         target="_blank" rel="noopener noreferrer" style="margin-left:1em;">PD Logo Info</a>
